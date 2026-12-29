@@ -38,7 +38,7 @@ Antispam: campo trampa oculto, mínimo 3 segundos rellenando y solo se aceptan l
 Después: *Actions → «API (Cloudflare Worker)» → Run workflow*. El registro muestra la URL del Worker (`https://atesta-api.<tu-subdominio>.workers.dev`).
 
 ### 4. Conectar la web con la API
-- *Secrets and variables → Actions → Variables*: `ATESTA_API_URL` = la URL del Worker, sin `/` final.
+- La URL de la API ya va en `site/config.js` (`https://atesta-api.joxemgallastegi.workers.dev`). Si algún día cambia, se puede sobrescribir con la variable `ATESTA_API_URL` del repositorio.
 - *Actions → «Web (GitHub Pages)» → Run workflow*.
 
 La web queda en https://joxemari.github.io/atesta/. Mientras `ATESTA_API_URL` esté vacía, los formularios funcionan en **modo demostración** y no envían nada.

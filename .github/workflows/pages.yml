@@ -24,7 +24,7 @@ jobs:
         env:
           ATESTA_API_URL: ${{ vars.ATESTA_API_URL }}
         run: |
-          printf "window.ATESTA_API = '%s';\n" "${ATESTA_API_URL}" > site/config.js
+          if [ -n "${ATESTA_API_URL}" ]; then printf "window.ATESTA_API = '%s';\n" "${ATESTA_API_URL}" > site/config.js; fi
           cat site/config.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
