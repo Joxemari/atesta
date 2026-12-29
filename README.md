@@ -16,6 +16,11 @@ worker/   API → Cloudflare Worker (escribe en Notion con un token secreto)
 
 Antispam: campo trampa oculto, mínimo 3 segundos rellenando y solo se aceptan llamadas desde la web (CORS).
 
+Operativa:
+- **Aviso:** en cada fila nueva el Worker deja un comentario que menciona a Jox, así que llega una notificación de Notion. Requiere que la integración tenga activado «Insertar comentarios»; si no, la fila se guarda igual sin aviso.
+- **Nada se pierde:** si Notion falla, la solicitud queda en la cola `atesta-pendientes` (Workers KV) y un cron la reintenta cada 15 minutos durante 30 días. Al visitante se le confirma igual.
+- **Registros:** Cloudflare → Workers → atesta-api → Logs (Observability) muestra cada petición y cualquier error de Notion.
+
 ## Puesta en marcha (una vez)
 
 ### 1. Notion: crear la integración

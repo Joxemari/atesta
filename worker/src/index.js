@@ -59,22 +59,82 @@ function cors(origin, env) {
 const json = (body, status, headers) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...headers } });
 
-async function notionCreate(env, dataSourceId, properties, fetchImpl) {
-  const res = await fetchImpl('https://api.notion.com/v1/pages', {
+async function notion(env, path, body, fetchImpl) {
+  const res = await fetchImpl('https://api.notion.com/v1/' + path, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${env.NOTION_TOKEN}`,
       'Notion-Version': NOTION_VERSION,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ parent: { type: 'data_source_id', data_source_id: dataSourceId }, properties }),
+    body: JSON.stringify(body),
   });
   if (!res.ok) {
     const detail = await res.text();
-    console.error('Notion', res.status, detail.slice(0, 500));
+    console.error('Notion', path, res.status, detail.slice(0, 500));
     throw new Error('notion_' + res.status);
   }
   return res.json();
+}
+
+const notionCreate = (env, dataSourceId, properties, fetchImpl) =>
+  notion(env, 'pages', { parent: { type: 'data_source_id', data_source_id: dataSourceId }, properties }, fetchImpl);
+
+// Aviso a Jox: un comentario que le menciona en la fila nueva (notificación de Notion).
+// Si la integración no tiene permiso de comentarios, no pasa nada: la fila ya está guardada.
+async function notify(env, pageId, line, fetchImpl) {
+  if (!env.NOTIFY_USER_ID || !pageId) return;
+  try {
+    await notion(env, 'comments', {
+      parent: { page_id: pageId },
+      rich_text: [
+        { type: 'mention', mention: { type: 'user', user: { id: env.NOTIFY_USER_ID } } },
+        { type: 'text', text: { content: ' ' + line } },
+      ],
+    }, fetchImpl);
+  } catch (e) {
+    console.warn('Aviso no enviado', String(e.message || e));
+  }
+}
+
+const DS = { lead: 'LEADS_DS', despacho: 'DESPACHOS_DS' };
+
+// Guarda en Notion; si Notion falla y hay cola (KV), deja la solicitud pendiente para reintentarla.
+async function save(env, ctx, kind, props, line, fetchImpl) {
+  try {
+    const page = await notionCreate(env, env[DS[kind]], props, fetchImpl);
+    const job = notify(env, page.id, line, fetchImpl);
+    if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(job); else await job;
+    return 'saved';
+  } catch (e) {
+    if (!env.PENDING) throw e;
+    const key = `${kind}:${Date.now()}:${Math.random().toString(36).slice(2, 8)}`;
+    await env.PENDING.put(key, JSON.stringify({ kind, props, line }), { expirationTtl: 60 * 60 * 24 * 30 });
+    console.warn('En cola', key);
+    return 'queued';
+  }
+}
+
+// Reintenta las solicitudes pendientes (lo llama el cron cada 15 minutos).
+export async function retryPending(env, fetchImpl = fetch) {
+  if (!env.PENDING) return { done: 0, left: 0 };
+  const list = await env.PENDING.list({ limit: 25 });
+  let done = 0;
+  for (const { name } of list.keys) {
+    const raw = await env.PENDING.get(name);
+    if (!raw) continue;
+    const job = JSON.parse(raw);
+    try {
+      const page = await notionCreate(env, env[DS[job.kind]], job.props, fetchImpl);
+      await notify(env, page.id, job.line + ' (llegó con retraso)', fetchImpl);
+      await env.PENDING.delete(name);
+      done++;
+    } catch (e) {
+      console.warn('Sigue pendiente', name);
+      break; // si Notion sigue fallando, no insistir con el resto en esta pasada
+    }
+  }
+  return { done, left: list.keys.length - done };
 }
 
 // Antispam sencillo: campo trampa vacío y al menos 3 segundos rellenando.
@@ -155,18 +215,24 @@ export default {
       if (url.pathname === '/api/lead') {
         const r = leadProperties(b);
         if (r.error) return json({ ok: false, error: r.error }, 422, c.headers);
-        await notionCreate(env, env.LEADS_DS, r.props, fetchImpl);
-        return json({ ok: true, resultado: r.presupuesto.resultado, precio: r.presupuesto.precio }, 200, c.headers);
+        const p = r.presupuesto;
+        const line = 'Nuevo lead web: ' + p.resultado + (p.precio ? ' · ' + p.precio + ' €' : '');
+        const st = await save(env, ctx, 'lead', r.props, line, fetchImpl);
+        return json({ ok: true, resultado: p.resultado, precio: p.precio, cola: st === 'queued' || undefined }, 200, c.headers);
       }
       if (url.pathname === '/api/despacho') {
         const r = despachoProperties(b);
         if (r.error) return json({ ok: false, error: r.error }, 422, c.headers);
-        await notionCreate(env, env.DESPACHOS_DS, r.props, fetchImpl);
-        return json({ ok: true }, 200, c.headers);
+        const st = await save(env, ctx, 'despacho', r.props, 'Nuevo despacho colaborador desde la web', fetchImpl);
+        return json({ ok: true, cola: st === 'queued' || undefined }, 200, c.headers);
       }
     } catch (e) {
       return json({ ok: false, error: 'guardar' }, 502, c.headers);
     }
     return json({ ok: false, error: 'ruta' }, 404, c.headers);
+  },
+
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(retryPending(env).then((r) => console.log('Reintentos', JSON.stringify(r))));
   },
 };

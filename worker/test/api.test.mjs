@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { presupuesto } from '../src/index.js';
+import worker, { presupuesto, retryPending } from '../src/index.js';
 
 const env = { NOTION_TOKEN: 'secret_test', LEADS_DS: 'ds-leads', DESPACHOS_DS: 'ds-desp', ALLOWED_ORIGINS: 'https://joxemari.github.io' };
 const ORIGIN = 'https://joxemari.github.io';
@@ -87,4 +87,49 @@ test('si Notion falla, la web recibe un error claro', async () => {
   const res = await worker.fetch(req('/api/lead', base), env, {}, bad);
   assert.equal(res.status, 502);
   assert.deepEqual(await res.json(), { ok: false, error: 'guardar' });
+});
+
+function fakeKV() {
+  const m = new Map();
+  return { m, put: async (k, v) => { m.set(k, v); }, get: async (k) => m.get(k) ?? null, delete: async (k) => { m.delete(k); }, list: async () => ({ keys: [...m.keys()].map((name) => ({ name })) }) };
+}
+
+test('aviso: comenta en la fila nueva mencionando a Jox', async () => {
+  const n = fakeNotion();
+  await worker.fetch(req('/api/lead', base), { ...env, NOTIFY_USER_ID: 'user-jox' }, {}, n.impl);
+  assert.equal(n.calls.length, 2);
+  const c = n.calls[1].body;
+  assert.equal(c.parent.page_id, 'p1');
+  assert.equal(c.rich_text[0].mention.user.id, 'user-jox');
+  assert.match(c.rich_text[1].text.content, /Examen completo · 1200 €/);
+});
+
+test('si el aviso falla, el lead se guarda igual', async () => {
+  let i = 0;
+  const impl = async () => (i++ === 0 ? new Response('{"id":"p1"}', { status: 200 }) : new Response('{"code":"restricted_resource"}', { status: 403 }));
+  const res = await worker.fetch(req('/api/lead', base), { ...env, NOTIFY_USER_ID: 'u' }, {}, impl);
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).ok, true);
+});
+
+test('si Notion falla, la solicitud queda en cola y el cron la reintenta', async () => {
+  const kv = fakeKV();
+  const down = async () => new Response('{"code":"object_not_found"}', { status: 404 });
+  const res = await worker.fetch(req('/api/lead', base), { ...env, PENDING: kv }, {}, down);
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).cola, true);
+  assert.equal(kv.m.size, 1);
+  const n = fakeNotion();
+  const r = await retryPending({ ...env, PENDING: kv }, n.impl);
+  assert.deepEqual(r, { done: 1, left: 0 });
+  assert.equal(kv.m.size, 0);
+  assert.equal(n.calls[0].body.properties.Email.email, 'ana@promotora.es');
+});
+
+test('el cron no borra nada si Notion sigue caído', async () => {
+  const kv = fakeKV();
+  await kv.put('lead:1:a', JSON.stringify({ kind: 'lead', props: { Empresa: { title: [] } }, line: 'x' }));
+  const r = await retryPending({ ...env, PENDING: kv }, async () => new Response('{}', { status: 500 }));
+  assert.deepEqual(r, { done: 0, left: 1 });
+  assert.equal(kv.m.size, 1);
 });

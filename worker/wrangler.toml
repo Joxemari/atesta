@@ -13,4 +13,14 @@ ALLOWED_ORIGINS = "https://joxemari.github.io,http://localhost:8080"
 # Fuentes de datos de Notion (Atesta · Leads y presupuestos / Despachos colaboradores)
 LEADS_DS = "445e6ea3-d40e-81de-9609-000bc62df780"
 DESPACHOS_DS = "445e6ea3-d40e-817b-b588-000be1c48296"
+# Usuario de Notion al que se avisa con una mención en cada fila nueva (Jox)
+NOTIFY_USER_ID = "33cd872b-594c-8109-9087-0002424e0bb1"
 # NOTION_TOKEN es un secreto: se sube desde GitHub Actions, nunca va aquí.
+
+# Cola de solicitudes que no se pudieron guardar en Notion (se reintentan solas)
+[[kv_namespaces]]
+binding = "PENDING"
+id = "7ea5fd37825a48f8b149637374a2876c"
+
+[triggers]
+crons = ["*/15 * * * *"]
