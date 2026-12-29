@@ -1,0 +1,16 @@
+# Atesta · API (Cloudflare Worker)
+name = "atesta-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[observability]
+enabled = true
+
+[vars]
+# Orígenes que pueden llamar a la API (la web en GitHub Pages y pruebas locales)
+ALLOWED_ORIGINS = "https://joxemari.github.io,http://localhost:8080"
+# Fuentes de datos de Notion (Atesta · Leads y presupuestos / Despachos colaboradores)
+LEADS_DS = "445e6ea3-d40e-81de-9609-000bc62df780"
+DESPACHOS_DS = "445e6ea3-d40e-817b-b588-000be1c48296"
+# NOTION_TOKEN es un secreto: se sube desde GitHub Actions, nunca va aquí.

@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Atesta · Examen de experto externo en prevención del blanqueo</title>
+<meta name="description" content="El examen anual de experto externo de prevención del blanqueo, sin perseguir papeles. Prototipo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='2' width='36' height='36' rx='10' fill='%230E1116'/%3E%3Cpath d='M11 20.5l6 6L31 11' fill='none' stroke='%237FE0B5' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="config.js"></script>
+<style>
+:root{--ink:#0E1116;--bone:#F5F4F0;--em:#0B7A5A;--emd:#075C43;--mint:#7FE0B5;--note:#FFE3B3;--block:#C2382B;--muted:#5A5F6B;--line:#E3E1DA;--paper:#FFFFFF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Geist,Inter,system-ui,sans-serif;color:var(--ink);background:var(--bone);-webkit-font-smoothing:antialiased}
+a{color:var(--em)}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.02em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.grid-bg{background-color:var(--ink);background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:64px 64px;color:var(--bone)}
+:focus-visible{outline:3px solid #9CC3AE;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:10px;font:inherit;font-size:16px;font-weight:600;text-decoration:none;border:0;cursor:pointer}
+.btn-mint{background:var(--mint);color:var(--ink)}
+.btn-ghost{border:1px solid #4A505B;color:var(--bone);background:transparent}
+.btn-em{background:var(--em);color:#fff}
+.btn-em:disabled{background:#6B706E;cursor:not-allowed}
+.btn-link{background:none;color:var(--emd);min-height:44px}
+.eyebrow{margin:0;font-size:14px;font-weight:600;color:var(--em);text-transform:uppercase;letter-spacing:.06em}
+h2.big{margin:10px 0 0;font-size:clamp(34px,5vw,52px);font-weight:600;letter-spacing:-0.045em;line-height:1}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.logo b{font-size:24px;font-weight:600;letter-spacing:-0.04em}
+
+/* Portada */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:15px}
+.nav-links a{color:#C9CDD4;text-decoration:none}
+.nav-links .btn{min-height:42px;padding:0 16px;background:var(--bone);color:var(--ink)}
+.hero{padding:48px 0 64px}
+.pill{display:inline-block;padding:6px 12px;border:1px solid #3A404B;border-radius:999px;font-size:13px;color:#C9CDD4}
+.hero h1{margin:22px 0 0;font-size:clamp(56px,10vw,112px);font-weight:600;letter-spacing:-0.055em;line-height:.95}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:start;margin-top:12px}
+.hero p.lead{margin:24px 0 0;font-size:20px;line-height:1.5;color:#C9CDD4;max-width:600px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.fine{margin:14px 0 0;font-size:14px;color:#A9AEB8}
+.report{background:var(--bone);color:var(--ink);border-radius:16px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.45);transform:rotate(1.2deg);margin-top:20px}
+.report .row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:9px 0;font-size:14px}
+.tag{font-size:12px;padding:4px 9px;border-radius:999px;background:var(--note);color:#6A4300}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#2A2F38;border:1px solid #2A2F38;border-radius:14px;overflow:hidden;margin-top:56px}
+.facts div{background:#12161D;padding:20px 22px}
+.facts p{margin:0;font-size:13px;color:#A9AEB8}.facts b{display:block;margin-top:6px;font-size:18px;letter-spacing:-0.02em}
+
+/* Presupuesto */
+.sec{padding:80px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.card{margin-top:32px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px}
+.steps{list-style:none;margin:0;padding:0 0 22px;display:flex;flex-wrap:wrap;gap:22px;font-size:15px;border-bottom:1px solid #EAE8E1}
+.steps li{display:flex;align-items:center;gap:10px;color:#6B706E}
+.steps li span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:#EAE8E1;color:var(--muted)}
+.steps li[aria-current]{color:var(--ink);font-weight:600}.steps li[aria-current] span{background:var(--ink);color:#fff}
+.steps li.done{color:var(--ink)}.steps li.done span{background:var(--em);color:#fff}
+.pane{min-height:420px;padding-top:26px}
+.pane h3{margin:0;font-size:24px;font-weight:600;letter-spacing:-0.03em}
+.pane .help{margin:6px 0 18px;font-size:15px;color:var(--muted)}
+.label{margin:18px 0 10px;font-size:14px;font-weight:600}
+.opts{display:grid;gap:10px}
+.opts.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opt{text-align:left;min-height:64px;padding:14px 16px;border-radius:10px;border:2px solid #DEDBD3;background:#fff;font:inherit;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer}
+.opt small{display:block;margin-top:4px;font-size:13px;color:var(--muted);font-weight:400}
+.opt[aria-pressed="true"]{border-color:var(--em);background:#EEF4F0}
+.nav-row{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.result{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+.price{margin:8px 0 0;font-size:72px;font-weight:600;letter-spacing:-0.05em;line-height:1}
+.price small{font-size:22px;font-weight:500;color:var(--muted);letter-spacing:0}
+.warn{margin:18px 0 0;font-size:13px;color:#6A4300;background:#FFF4DF;border-radius:8px;padding:10px 12px}
+.form{background:var(--bone);border:1px solid var(--line);border-radius:14px;padding:24px}
+.form h4{margin:0;font-size:20px;font-weight:600;letter-spacing:-0.02em}
+.field{display:block;margin-top:14px;font-size:14px;font-weight:600}
+.field input,.field select,.field textarea{display:block;margin-top:6px;width:100%;min-height:48px;padding:10px 14px;border:1px solid #CFCCC3;border-radius:9px;font:inherit;font-size:16px;font-weight:400;background:#fff}
+.field textarea{min-height:96px;resize:vertical}
+.field input[aria-invalid="true"]{border-color:var(--block)}
+.hint{margin:6px 0 0;font-size:13px;color:var(--muted);font-weight:400}
+.hint.bad{color:var(--block)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;line-height:1.5;cursor:pointer}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--em)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.status{margin-top:12px;font-size:14px;line-height:1.5}
+.status.bad{color:var(--block)}
+.done-box{text-align:left}
+
+/* Cómo funciona */
+.white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.how div{border-top:2px solid var(--ink);padding-top:18px}
+.how p.n{margin:0;font-size:14px;color:var(--muted)}
+.how h3{margin:8px 0 0;font-size:22px;font-weight:600;letter-spacing:-0.03em}
+.how p.d{margin:10px 0 0;font-size:15px;line-height:1.6;color:#3A3F4A}
+.split{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.split div{border-radius:16px;padding:28px}
+.split p.k{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.split p.v{margin:10px 0 0;font-size:24px;font-weight:600;letter-spacing:-0.03em;line-height:1.25}
+
+/* Despachos */
+.firms{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+.firms h2{margin:12px 0 0;font-size:clamp(36px,5vw,56px);font-weight:600;letter-spacing:-0.045em;line-height:1}
+.firms p.lead{margin:20px 0 0;font-size:18px;line-height:1.6;color:#C9CDD4;max-width:560px}
+.perks{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:1px;background:#2A2F38;border:1px solid #2A2F38;border-radius:14px;overflow:hidden}
+.perks li{background:#12161D;padding:18px 20px}.perks b{display:block;font-size:18px}.perks span{display:block;margin-top:4px;font-size:15px;color:#A9AEB8}
+.firm-form{background:var(--bone);color:var(--ink);border-radius:16px;padding:28px}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:56px}
+details{border-top:1px solid #D9D6CE;padding:20px 0}
+details:last-child{border-bottom:1px solid #D9D6CE}
+summary{display:flex;justify-content:space-between;gap:20px;font-size:20px;font-weight:600;letter-spacing:-0.02em;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span{color:var(--em);font-weight:400;font-size:26px;transition:transform .2s}
+details[open] summary span{transform:rotate(45deg)}
+details p{margin:12px 0 0;font-size:16px;line-height:1.65;color:#3A3F4A;max-width:640px}
+footer{background:var(--ink);color:#A9AEB8;padding:36px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer a{color:#A9AEB8}
+
+@media (max-width:900px){
+  .hero-grid,.result,.firms,.faq,.split{grid-template-columns:1fr}
+  .facts,.how{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opts.c3,.opts.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav-links a:not(.btn){display:none}
+  .report{transform:none}
+}
+@media (max-width:560px){
+  .facts,.how,.opts.c3,.opts.c4,.opts.c2{grid-template-columns:1fr}
+  .card{padding:22px}
+  .price{font-size:56px}
+}
+</style>
+</head>
+<body>
+
+<header class="grid-bg" id="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Principal">
+      <a class="logo" href="#top"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="10" fill="#F5F4F0"/><path d="M11 20.5l6 6L31 11" fill="none" stroke="#0B7A5A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>atesta</b></a>
+      <div class="nav-links"><a href="#como">Cómo funciona</a><a href="#despachos">Para despachos</a><a href="#faq">Preguntas</a><a class="btn" href="#presupuesto">Presupuesto</a></div>
+    </nav>
+    <section class="hero">
+      <p class="pill">Examen de experto externo · Ley 10/2010, art. 28</p>
+      <h1>Dar fe, <span class="serif" style="color:var(--mint)">de verdad.</span></h1>
+      <div class="hero-grid">
+        <div>
+          <p class="lead">El informe anual de prevención del blanqueo, sin perseguir papeles. Subes lo que te pedimos, la tecnología lo ordena y una experta con nombre revisa, concluye y firma.</p>
+          <div class="cta"><a class="btn btn-mint" href="#presupuesto">Calcular mi presupuesto →</a><a class="btn btn-ghost" href="#como">Ver cómo funciona</a></div>
+          <p class="fine">2 minutos · sin registrarte · precio cerrado</p>
+        </div>
+        <div class="report" aria-label="Ejemplo de informe">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="logo"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="10" fill="#0E1116"/><path d="M11 20.5l6 6L31 11" fill="none" stroke="#7FE0B5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b style="font-size:18px">atesta</b></span><span class="tag">Ejemplo</span></div>
+          <p style="margin:20px 0 0;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Informe de experto externo</p>
+          <p style="margin:6px 0 14px;font-size:24px;font-weight:600;letter-spacing:-0.03em">Promotora Norte SL</p>
+          <div class="row"><span>Medidas de control interno</span><b style="color:var(--em)">Adecuadas</b></div>
+          <div class="row"><span>Muestra revisada</span><b>12 de 184</b></div>
+          <div class="row"><span>Evidencias enlazadas</span><b>38</b></div>
+          <div class="row"><span>Firma</span><b>Experta A</b></div>
+        </div>
+      </div>
+      <div class="facts">
+        <div><p>Cada frase del informe</p><b>enlazada a su evidencia</b></div>
+        <div><p>Las conclusiones</p><b>siempre de la experta</b></div>
+        <div><p>La independencia</p><b>comprobada antes de empezar</b></div>
+        <div><p>El aviso al Sepblac</p><b>lo hacemos nosotros</b></div>
+      </div>
+    </section>
+  </div>
+</header>
+
+<main>
+<section class="sec" id="presupuesto">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Presupuesto en 2 minutos</p><h2 class="big">¿Te toca el examen? <span class="serif" style="color:var(--em)">Y cuánto cuesta.</span></h2></div>
+      <p style="margin:0;max-width:340px;font-size:15px;line-height:1.5;color:var(--muted)">Tres preguntas. Si no te toca, también te lo decimos, con lo que sí necesitas.</p>
+    </div>
+    <div class="card">
+      <ol class="steps" id="steps" aria-label="Pasos">
+        <li><span>1</span>Actividad</li><li><span>2</span>Tamaño</li><li><span>3</span>Último examen</li><li><span>4</span>Tu resultado</li>
+      </ol>
+
+      <div class="pane" data-step="1">
+        <h3 tabindex="-1">¿A qué se dedica tu empresa?</h3>
+        <p class="help">Elige la actividad principal.</p>
+        <div class="opts c3" role="group" aria-label="Actividad" data-key="act">
+          <button type="button" class="opt" data-val="inmo">Inmobiliaria o promotora<small>Compraventa, intermediación</small></button>
+          <button type="button" class="opt" data-val="ases">Asesoría, gestoría o auditoría<small>Contable, fiscal, laboral</small></button>
+          <button type="button" class="opt" data-val="abog">Despacho de abogados<small>Cuando interviene en operaciones</small></button>
+          <button type="button" class="opt" data-val="joya">Joyería, arte o antigüedades<small>Comercio de bienes de valor</small></button>
+          <button type="button" class="opt" data-val="fin">Entidad financiera o de pagos<small>Crédito, pagos, seguros</small></button>
+          <button type="button" class="opt" data-val="otro">Otra actividad obligada<small>Te lo confirmamos</small></button>
+        </div>
+        <div class="nav-row" style="justify-content:flex-end"><button type="button" class="btn btn-em" data-next>Seguir →</button></div>
+      </div>
+
+      <div class="pane" data-step="2" hidden>
+        <h3 tabindex="-1">¿Qué tamaño tiene?</h3>
+        <p class="help">Cuenta a todas las personas que trabajan en ella, también socios y autónomos fijos.</p>
+        <p class="label">Personas</p>
+        <div class="opts c3" role="group" aria-label="Personas" data-key="tam">
+          <button type="button" class="opt" data-val="micro">Menos de 10 personas</button>
+          <button type="button" class="opt" data-val="pyme">De 10 a 49 personas</button>
+          <button type="button" class="opt" data-val="gran">50 personas o más</button>
+        </div>
+        <p class="label">Facturación anual</p>
+        <div class="opts c2" role="group" aria-label="Facturación anual" data-key="fac">
+          <button type="button" class="opt" data-val="bajo">Hasta 2 M€ al año</button>
+          <button type="button" class="opt" data-val="alto">Más de 2 M€ al año</button>
+        </div>
+        <div class="nav-row"><button type="button" class="btn btn-link" data-back>← Atrás</button><button type="button" class="btn btn-em" data-next>Seguir →</button></div>
+      </div>
+
+      <div class="pane" data-step="3" hidden>
+        <h3 tabindex="-1">¿Cuándo fue tu último examen completo?</h3>
+        <p class="help">La ley pide uno completo cada tres años; los dos años intermedios basta un informe de seguimiento.</p>
+        <div class="opts c4" role="group" aria-label="Último examen" data-key="ult">
+          <button type="button" class="opt" data-val="nunca">Nunca<small>O no lo sé</small></button>
+          <button type="button" class="opt" data-val="uno">Hace 1 año</button>
+          <button type="button" class="opt" data-val="dos">Hace 2 años</button>
+          <button type="button" class="opt" data-val="tres">Hace 3 años o más</button>
+        </div>
+        <div class="nav-row"><button type="button" class="btn btn-link" data-back>← Atrás</button><button type="button" class="btn btn-em" data-next>Ver mi resultado →</button></div>
+      </div>
+
+      <div class="pane" data-step="4" hidden>
+        <div class="result">
+          <div id="res"></div>
+          <div class="form">
+            <form id="lead-form" novalidate>
+              <div id="lead-fields">
+                <h4 id="form-title">Reserva tu plaza</h4>
+                <p class="hint" style="font-size:14px;line-height:1.5">Abrimos en primavera de 2027. Te escribimos una vez para confirmarlo, nada más.</p>
+                <label class="field">Email de trabajo<input id="em" name="email" type="email" autocomplete="email" placeholder="nombre@empresa.es" required aria-describedby="em-hint"></label>
+                <p class="hint" id="em-hint">Solo lo usamos para esto.</p>
+                <label class="field">Empresa <span style="font-weight:400;color:var(--muted)">(opcional)</span><input name="company" type="text" autocomplete="organization"></label>
+                <label class="hp" aria-hidden="true">Web<input name="web" type="text" tabindex="-1" autocomplete="off"></label>
+                <label class="check"><input type="checkbox" name="ok" required><span>Acepto que Atesta use mis datos para responder a esta solicitud. <a href="privacidad.html">Privacidad</a></span></label>
+                <button type="submit" class="btn btn-em" id="send" style="width:100%;margin-top:18px" disabled>Apuntarme a la lista de espera</button>
+                <button type="button" class="btn btn-link" data-restart style="width:100%;margin-top:6px">Cambiar respuestas</button>
+                <p class="status" id="lead-status" role="status" aria-live="polite"></p>
+              </div>
+              <div id="lead-done" hidden class="done-box" role="status">
+                <svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="10" fill="#0E1116"/><path d="M11 20.5l6 6L31 11" fill="none" stroke="#7FE0B5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <h4 style="margin-top:14px">Estás dentro.</h4>
+                <p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:#3A3F4A">Hemos guardado tu resultado. Cuando abramos, te escribimos con fecha para empezar.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white" id="como">
+  <div class="wrap">
+    <p class="eyebrow">Cómo funciona</p>
+    <h2 class="big">De tu bandeja <span class="serif" style="color:var(--em)">a firmado.</span></h2>
+    <div class="how">
+      <div><p class="n">01</p><h3>Presupuesto</h3><p class="d">Tres preguntas y precio cerrado. Comprobamos que tu experta no te ha prestado otros servicios.</p></div>
+      <div><p class="n">02</p><h3>Subes las evidencias</h3><p class="d">Una lista guiada: manual, actas, formación y una muestra de expedientes. Te avisamos si falta algo.</p></div>
+      <div><p class="n">03</p><h3>Revisión y entrevista</h3><p class="d">La tecnología ordena y contrasta. Tu experta revisa la muestra y habla contigo 30 minutos.</p></div>
+      <div><p class="n">04</p><h3>Informe firmado</h3><p class="d">Conclusiones escritas por la experta, cada frase con su evidencia. Avisamos al Sepblac por ti.</p></div>
+    </div>
+    <div class="split">
+      <div style="background:var(--bone)"><p class="k" style="color:var(--muted)">Lo que hace la tecnología</p><p class="v">Pide, ordena y contrasta las evidencias. Propone la muestra. Redacta los hechos.</p></div>
+      <div style="background:var(--ink);color:var(--bone)"><p class="k" style="color:#A9AEB8">Lo que hace tu experta</p><p class="v">Revisa, entrevista, <span class="serif" style="color:var(--mint)">concluye y firma.</span> Siempre una persona con nombre.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec grid-bg" id="despachos">
+  <div class="wrap firms">
+    <div>
+      <p class="eyebrow" style="color:var(--mint)">Para despachos y asesorías</p>
+      <h2>Tú implantas. Nosotros auditamos. <span class="serif" style="color:var(--mint)">Tu cliente, en regla.</span></h2>
+      <p class="lead">Quien implanta el sistema no puede examinarlo. Envíanos a tus clientes: tú sigues siendo su asesor, nosotros firmamos el examen y te damos el plan de mejora para tu seguimiento.</p>
+      <ul class="perks">
+        <li><b>Panel con el estado de cada cliente</b><span>Qué falta, quién lo tiene, cuándo vence.</span></li>
+        <li><b>Las deficiencias, para ti</b><span>Cada propuesta de mejora es trabajo de seguimiento para tu despacho.</span></li>
+        <li><b>Comisión recurrente</b><span>Cada año que renueva, mientras siga contigo. Nunca le ofrecemos asesoría.</span></li>
+      </ul>
+    </div>
+    <div class="firm-form" id="colaborar">
+      <form id="firm-form" novalidate>
+        <div id="firm-fields">
+          <h3 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.03em">Hazte despacho colaborador</h3>
+          <p class="hint" style="font-size:14px;line-height:1.5">Te llamamos para explicarte el piloto. Sin compromiso.</p>
+          <label class="field">Despacho<input name="firm" type="text" autocomplete="organization" required></label>
+          <label class="field">Tu nombre<input name="name" type="text" autocomplete="name"></label>
+          <label class="field">Email<input name="email" type="email" autocomplete="email" required></label>
+          <label class="field">Teléfono <span style="font-weight:400;color:var(--muted)">(opcional)</span><input name="phone" type="tel" autocomplete="tel"></label>
+          <label class="field">Tipo<select name="kind"><option value="asesoria">Asesoría o gestoría</option><option value="consultora">Consultora de prevención del blanqueo</option><option value="abogados">Despacho de abogados</option><option value="asociacion">Asociación o colegio</option><option value="otro">Otro</option></select></label>
+          <label class="field">Clientes obligados al examen, aproximadamente <span style="font-weight:400;color:var(--muted)">(opcional)</span><input name="clients" type="number" min="0" inputmode="numeric"></label>
+          <label class="field">Mensaje <span style="font-weight:400;color:var(--muted)">(opcional)</span><textarea name="message"></textarea></label>
+          <label class="hp" aria-hidden="true">Web<input name="web" type="text" tabindex="-1" autocomplete="off"></label>
+          <label class="check"><input type="checkbox" name="ok" required><span>Acepto que Atesta use mis datos para responder a esta solicitud. <a href="privacidad.html">Privacidad</a></span></label>
+          <button type="submit" class="btn btn-em" style="width:100%;margin-top:18px" disabled>Quiero colaborar</button>
+          <p class="status" id="firm-status" role="status" aria-live="polite"></p>
+        </div>
+        <div id="firm-done" hidden role="status">
+          <h3 style="margin:0;font-size:24px;font-weight:600">Gracias.</h3>
+          <p style="margin:8px 0 0;font-size:15px;line-height:1.6">Te escribimos esta semana para concertar una llamada.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap faq">
+    <div><p class="eyebrow">Preguntas</p><h2 class="big">Lo que nos preguntan <span class="serif" style="color:var(--em)">primero.</span></h2></div>
+    <div>
+      <details open><summary>¿Estoy obligado a pasar el examen externo?<span aria-hidden="true">+</span></summary><p>Si eres sujeto obligado por la Ley 10/2010 y tienes 10 personas o más, o facturas más de 2 M€, sí: un examen completo cada tres años y un informe de seguimiento los años intermedios.</p></details>
+      <details><summary>¿Puede hacerlo el despacho que me implantó el sistema?<span aria-hidden="true">+</span></summary><p>No. La experta no puede haberte prestado otros servicios retribuidos en los tres años anteriores ni en los posteriores al informe. Lo comprobamos antes de aceptar el encargo.</p></details>
+      <details><summary>¿Quién firma el informe?<span aria-hidden="true">+</span></summary><p>Una experta con nombre y experiencia en prevención del blanqueo. La tecnología prepara las pruebas y el borrador de los hechos; las conclusiones y la firma son suyas.</p></details>
+      <details><summary>¿Qué hacéis con el Sepblac?<span aria-hidden="true">+</span></summary><p>La experta comunica su actividad antes de empezar y cada semestre envía la lista de entidades examinadas. Lo preparamos nosotros.</p></details>
+      <details><summary>¿Dónde están mis datos?<span aria-hidden="true">+</span></summary><p>En esta fase de prueba solo guardamos lo que nos envías en los formularios de esta página. En el servicio, tus documentos los verán solo tu experta y el equipo que coordina tu examen.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo" style="color:var(--bone)"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="10" fill="#F5F4F0"/><path d="M11 20.5l6 6L31 11" fill="none" stroke="#0B7A5A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b style="font-size:20px">atesta</b></span>
+    <span><a href="privacidad.html">Privacidad</a> · Prototipo de prueba · textos y precios provisionales</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const API = (window.ATESTA_API || '').replace(/\/$/, '');
+  const PRICES = { completo: 1200, seguimiento: 600 };
+  const s = { step: 1, act: '', tam: '', fac: '', ult: '' };
+  const started = Date.now();
+  const $ = (q, el = document) => el.querySelector(q);
+  const $$ = (q, el = document) => [...el.querySelectorAll(q)];
+  const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+
+  function quote() {
+    const exempt = s.tam === 'micro' && s.fac === 'bajo' && s.act !== 'fin';
+    if (exempt) return { kind: 'exento' };
+    if (s.tam === 'gran' || s.act === 'fin') return { kind: 'medida', follow: s.ult === 'uno' || s.ult === 'dos' };
+    const follow = s.ult === 'uno' || s.ult === 'dos';
+    return { kind: 'precio', follow, price: follow ? PRICES.seguimiento : PRICES.completo };
+  }
+  const ready = () => s.step === 1 ? !!s.act : s.step === 2 ? !!(s.tam && s.fac) : s.step === 3 ? !!s.ult : true;
+
+  function renderResult() {
+    const q = quote(); const res = $('#res');
+    if (q.kind === 'exento') {
+      res.innerHTML = '<p style="margin:0;font-size:14px;font-weight:600;color:var(--emd)">Buenas noticias</p><h3 style="margin:6px 0 0;font-size:30px;font-weight:600;letter-spacing:-0.035em;line-height:1.1">No te toca el examen externo.</h3><p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:#3A3F4A">Con menos de 10 personas y hasta 2 M€ de facturación estás exento. Lo que sí necesitas:</p><ul style="margin:12px 0 0;padding-left:20px;font-size:15px;line-height:1.8;color:#3A3F4A"><li>Nombrar representante ante el Sepblac <b>antes del 28/07/2027</b>.</li><li>Un análisis de riesgo por escrito.</li><li>Un canal de denuncias.</li></ul><p style="margin:12px 0 0;font-size:14px;color:var(--muted)">Te ponemos en contacto con un despacho colaborador que lo deja hecho.</p>';
+      $('#form-title').textContent = 'Te pasamos con un despacho colaborador'; $('#send').textContent = 'Quiero que me contacten';
+    } else if (q.kind === 'medida') {
+      res.innerHTML = '<p style="margin:0;font-size:14px;font-weight:600;color:var(--emd)">Te toca: ' + (q.follow ? 'informe de seguimiento' : 'examen completo') + '</p><h3 style="margin:6px 0 0;font-size:30px;font-weight:600;letter-spacing:-0.035em;line-height:1.1">Lo preparamos a medida.</h3><p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:#3A3F4A">Por tamaño o actividad, tu examen necesita más muestra y más entrevistas. Te enviamos una propuesta cerrada en dos días laborables.</p>';
+      $('#form-title').textContent = 'Pide tu propuesta'; $('#send').textContent = 'Pedir propuesta';
+    } else {
+      res.innerHTML = '<p style="margin:0;font-size:14px;font-weight:600;color:var(--emd)">Te toca: ' + (q.follow ? 'informe de seguimiento' : 'examen completo') + '</p><p class="price">' + String(q.price).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €<small> + IVA</small></p><p style="margin:10px 0 0;font-size:16px;line-height:1.6;color:#3A3F4A">' + (q.follow ? 'Revisamos los cambios desde tu último examen y las deficiencias que quedaron abiertas.' : 'Examen completo de tus medidas: diseño, funcionamiento y una muestra de expedientes.') + '</p><ul style="margin:14px 0 0;padding-left:20px;font-size:15px;line-height:1.8;color:#3A3F4A"><li>Portal para subir las evidencias, con lista guiada.</li><li>Entrevista de 30 minutos con tu experta.</li><li>Informe firmado y aviso al Sepblac incluidos.</li></ul>';
+      $('#form-title').textContent = 'Reserva tu plaza'; $('#send').textContent = 'Apuntarme a la lista de espera';
+    }
+    res.insertAdjacentHTML('beforeend', '<p class="warn">Precio orientativo de prototipo. Antes del lanzamiento lo validamos con despachos y clientes.</p>');
+  }
+
+  function render(focus) {
+    $$('.pane').forEach((p) => { p.hidden = Number(p.dataset.step) !== s.step; });
+    $$('#steps li').forEach((li, i) => {
+      const n = i + 1; li.classList.toggle('done', n < s.step);
+      if (n === s.step) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      li.querySelector('span').textContent = n < s.step ? '✓' : String(n);
+    });
+    $$('.opts').forEach((g) => $$('.opt', g).forEach((b) => b.setAttribute('aria-pressed', String(s[g.dataset.key] === b.dataset.val))));
+    const pane = $('.pane[data-step="' + s.step + '"]');
+    const next = $('[data-next]', pane); if (next) next.disabled = !ready();
+    if (s.step === 4) renderResult();
+    if (focus) { const h = $('h3, #res h3, #res p', pane); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+  }
+
+  $$('.opts').forEach((g) => g.addEventListener('click', (e) => { const b = e.target.closest('.opt'); if (!b) return; s[g.dataset.key] = b.dataset.val; render(); }));
+  $$('[data-next]').forEach((b) => b.addEventListener('click', () => { if (ready()) { s.step = Math.min(4, s.step + 1); render(true); } }));
+  $$('[data-back]').forEach((b) => b.addEventListener('click', () => { s.step = Math.max(1, s.step - 1); render(true); }));
+  $$('[data-restart]').forEach((b) => b.addEventListener('click', () => { s.step = 1; render(true); }));
+
+  async function post(path, body) {
+    if (!API) return { ok: false, demo: true };
+    const r = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    return r.json().catch(() => ({ ok: false }));
+  }
+  const ERR = { email: 'Revisa el email: falta algo.', consentimiento: 'Marca la casilla para poder responderte.', guardar: 'No hemos podido guardarlo. Inténtalo de nuevo en un minuto.' };
+
+  // Lista de espera / propuesta
+  const lf = $('#lead-form'), em = $('#em'), send = $('#send');
+  const leadOk = () => EMAIL_RE.test(em.value.trim()) && lf.ok.checked;
+  lf.addEventListener('input', () => {
+    const v = em.value.trim(), bad = v.length > 0 && !EMAIL_RE.test(v);
+    em.setAttribute('aria-invalid', String(bad));
+    $('#em-hint').textContent = bad ? 'Revisa el email: falta algo.' : 'Solo lo usamos para esto.';
+    $('#em-hint').classList.toggle('bad', bad);
+    send.disabled = !leadOk();
+  });
+  lf.addEventListener('submit', async (e) => {
+    e.preventDefault(); if (!leadOk()) return;
+    const st = $('#lead-status'); st.className = 'status'; st.textContent = 'Enviando…'; send.disabled = true;
+    try {
+      const r = await post('/api/lead', { act: s.act, tam: s.tam, fac: s.fac, ult: s.ult, email: em.value.trim(), company: lf.company.value.trim(), ok: lf.ok.checked, web: lf.web.value, started });
+      if (r.ok) { $('#lead-fields').hidden = true; $('#lead-done').hidden = false; return; }
+      st.className = 'status bad'; st.textContent = r.demo ? 'Modo demostración: la conexión con el servidor aún no está configurada.' : (ERR[r.error] || ERR.guardar);
+    } catch { st.className = 'status bad'; st.textContent = ERR.guardar; }
+    send.disabled = !leadOk();
+  });
+
+  // Despachos
+  const ff = $('#firm-form'), fbtn = $('button[type=submit]', ff);
+  const firmOk = () => ff.firm.value.trim() && EMAIL_RE.test(ff.email.value.trim()) && ff.ok.checked;
+  ff.addEventListener('input', () => { fbtn.disabled = !firmOk(); });
+  ff.addEventListener('submit', async (e) => {
+    e.preventDefault(); if (!firmOk()) return;
+    const st = $('#firm-status'); st.className = 'status'; st.textContent = 'Enviando…'; fbtn.disabled = true;
+    try {
+      const r = await post('/api/despacho', { firm: ff.firm.value.trim(), name: ff.name.value.trim(), email: ff.email.value.trim(), phone: ff.phone.value.trim(), kind: ff.kind.value, clients: ff.clients.value, message: ff.message.value.trim(), ok: ff.ok.checked, web: ff.web.value, started });
+      if (r.ok) { $('#firm-fields').hidden = true; $('#firm-done').hidden = false; return; }
+      st.className = 'status bad'; st.textContent = r.demo ? 'Modo demostración: la conexión con el servidor aún no está configurada.' : (ERR[r.error] || ERR.guardar);
+    } catch { st.className = 'status bad'; st.textContent = ERR.guardar; }
+    fbtn.disabled = !firmOk();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
